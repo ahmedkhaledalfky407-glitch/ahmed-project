@@ -1,0 +1,82 @@
+{
+  "name": "فرصة جديدة -> المدير -> واتساب أحمد",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Webhook فرصة جديدة",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "path": "new-opportunity",
+        "httpMethod": "POST"
+      }
+    },
+    {
+      "id": "2",
+      "name": "تجهيز رسالة المدير",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "message",
+              "value": "=فرصة جديدة: {{$json.title}} | {{$json.url}} | تقييم المدير: {{$json.evaluation}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "3",
+      "name": "إرسال واتساب لأحمد",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "sendMessage",
+        "text": "={{$json.message}}",
+        "_comment": "اربط حساب WhatsApp Business بتاعك هنا"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook فرصة جديدة": {
+      "main": [
+        [
+          {
+            "node": "تجهيز رسالة المدير",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجهيز رسالة المدير": {
+      "main": [
+        [
+          {
+            "node": "إرسال واتساب لأحمد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

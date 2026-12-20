@@ -1,0 +1,112 @@
+{
+  "name": "اعتماد أحمد -> العرض جاهز للإرسال",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Webhook اعتماد",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "path": "approval",
+        "httpMethod": "POST"
+      }
+    },
+    {
+      "id": "2",
+      "name": "تحقق الاعتماد",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json.approved}}",
+              "value2": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "3",
+      "name": "العرض جاهز",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "message",
+              "value": "=العرض جاهز للإرسال: {{$json.proposalUrl}} — الإرسال النهائي بأمر أحمد بس"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "4",
+      "name": "إرسال واتساب لأحمد",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "operation": "sendMessage",
+        "text": "={{$json.message}}"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook اعتماد": {
+      "main": [
+        [
+          {
+            "node": "تحقق الاعتماد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تحقق الاعتماد": {
+      "main": [
+        [
+          {
+            "node": "العرض جاهز",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "العرض جاهز": {
+      "main": [
+        [
+          {
+            "node": "إرسال واتساب لأحمد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

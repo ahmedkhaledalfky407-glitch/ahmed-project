@@ -1,0 +1,87 @@
+{
+  "name": "رد عميل Gmail -> المدير -> واتساب أحمد",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Gmail Trigger",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "_comment": "اربط حساب Gmail بتاعك هنا"
+      }
+    },
+    {
+      "id": "2",
+      "name": "تلخيص للمدير",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "message",
+              "value": "=رد عميل على Gmail: {{$json.subject}} من {{$json.from}} — راجع مع المدير قبل أي رد"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "3",
+      "name": "إرسال واتساب لأحمد",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "operation": "sendMessage",
+        "text": "={{$json.message}}"
+      }
+    }
+  ],
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "تلخيص للمدير",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تلخيص للمدير": {
+      "main": [
+        [
+          {
+            "node": "إرسال واتساب لأحمد",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
