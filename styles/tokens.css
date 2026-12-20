@@ -1,0 +1,54 @@
+:root {
+  /* ألوان الهوية */
+  --bg: #0a1020;
+  --bg-deep: #070b16;
+  --surface: #101a2e;
+  --surface-2: #14213a;
+  --surface-3: #182741;
+  --line: rgba(148, 163, 184, 0.14);
+  --line-strong: rgba(148, 163, 184, 0.26);
+
+  --text: #e8eef9;
+  --text-soft: #c4d0e4;
+  --muted: #8998b3;
+  --muted-2: #6b7b98;
+
+  --primary: #3b82f6;
+  --primary-soft: rgba(59, 130, 246, 0.14);
+  --violet: #8b5cf6;
+  --violet-soft: rgba(139, 92, 246, 0.14);
+  --teal: #14b8a6;
+  --teal-soft: rgba(20, 184, 166, 0.14);
+
+  --success: #22c55e;
+  --success-soft: rgba(34, 197, 94, 0.13);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.13);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.13);
+  --info: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.13);
+
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --sidebar-w: 268px;
+  --sidebar-w-collapsed: 78px;
+  --topbar-h: 76px;
+
+  --shadow-sm: 0 10px 24px -18px rgba(0, 0, 0, 0.75);
+  --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.85);
+  --shadow-drawer: 0 0 90px -20px rgba(0, 0, 0, 0.85);
+
+  --ease: cubic-bezier(0.22, 0.8, 0.28, 1);
+  --font: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+[data-tone='violet'] { --tone: var(--violet); --tone-soft: var(--violet-soft); }
+[data-tone='blue']   { --tone: var(--primary); --tone-soft: var(--primary-soft); }
+[data-tone='teal']   { --tone: var(--teal); --tone-soft: var(--teal-soft); }
+[data-tone='success']{ --tone: var(--success); --tone-soft: var(--success-soft); }
+[data-tone='warning']{ --tone: var(--warning); --tone-soft: var(--warning-soft); }
+[data-tone='danger'] { --tone: var(--danger); --tone-soft: var(--danger-soft); }
+[data-tone='info']   { --tone: var(--info); --tone-soft: var(--info-soft); }
+[data-tone='neutral']{ --tone: var(--muted); --tone-soft: rgba(148, 163, 184, 0.1); }
