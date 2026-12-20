@@ -1,87 +1,135 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0a1020" />
-  <meta name="description" content="شركة الفريلانس — المقر الافتراضي وإدارة وكلاء الذكاء الاصطناعي. نسخة واجهة موسومة ببيانات تجريبية." />
-  <title>شركة الفريلانس | المقر الافتراضي</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/tokens.css">
-  <link rel="stylesheet" href="styles/base.css">
-  <link rel="stylesheet" href="styles/components.css">
-  <link rel="stylesheet" href="styles/dashboard.css">
-  <link rel="stylesheet" href="styles/hq.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شركة الفريلانس — الواجهة الحالية</title>
+<style>
+:root{--cream:#f7f1e5;--paper:#fffdf7;--wood:#6b4a2f;--wood2:#8a623d;--brass:#b08d4f;--ink:#2b2118;--muted:#7a6a58;--line:#e3d5bd;--green:#2e7d4f}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--wood),var(--wood2));color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.9;font-size:13px}
+.badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);padding:5px 12px;border-radius:20px;font-size:12px}
+nav{display:flex;gap:8px;padding:12px 22px;flex-wrap:wrap;background:var(--paper);border-bottom:2px solid var(--brass)}
+nav button{border:1px solid var(--line);background:#fff;padding:9px 18px;border-radius:22px;cursor:pointer;font-size:15px;font-family:inherit}
+nav button.on{background:var(--wood);color:#fff;border-color:var(--wood)}
+main{padding:20px 22px;max-width:1180px;margin:auto}
+section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(107,74,47,.08)}
+.card h3{margin:0 0 8px;color:var(--wood)}
+.big{font-size:30px;font-weight:700}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.refresh{background:var(--green);color:#fff;border:0;padding:13px 26px;border-radius:12px;font-size:17px;cursor:pointer;font-family:inherit}
+.refresh:hover{filter:brightness(1.1)}
+.workcard{background:var(--paper);border:2px solid var(--brass);border-radius:16px;padding:20px;margin:16px 0}
+.workcard h3{margin:0 0 6px;font-size:20px}
+.meta{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0;font-size:14px}
+.meta b{color:var(--wood)}
+a{color:#1458a6}
+.prop{background:#fbf6ea;border:1px solid var(--line);border-radius:12px;padding:14px;line-height:1.9;white-space:pre-line}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{border:1px solid var(--line);padding:9px;text-align:right;font-size:14px}th{background:#f1e6cf}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:15px}
+.send{background:var(--wood);color:#fff;border:0;padding:11px 24px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:15px;margin-top:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#f1e6cf;border:1px solid var(--brass);padding:6px 14px;border-radius:18px;font-size:13px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border:3px solid var(--wood);border-radius:10px;overflow:hidden}
+.room{border:1px solid var(--wood);padding:18px;min-height:150px;background:linear-gradient(180deg,#fffdf7,#f4ead6)}
+.room h4{margin:0 0 8px;color:var(--wood);border-bottom:2px solid var(--brass);padding-bottom:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#bbb;margin-inline-end:6px}
+.dot.live{background:var(--green);box-shadow:0 0 0 4px rgba(46,125,79,.2)}
+.chatbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.note{background:#fff8e6;border:1px dashed var(--brass);border-radius:12px;padding:12px 16px;line-height:1.8;font-size:14px;margin:14px 0}
+footer{padding:18px 22px;color:var(--muted);font-size:13px;text-align:center}
+</style>
 </head>
 <body>
-  <svg class="sr-only" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
-      <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2M8 19h2"/></symbol>
-      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3A4.5 4.5 0 0 1 15 18.5V20M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.4a4.5 4.5 0 0 1 3 4.2V20"/></symbol>
-      <symbol id="i-sitemap" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="4" rx="1.5"/><rect x="2.5" y="17.5" width="6" height="4" rx="1.5"/><rect x="15.5" y="17.5" width="6" height="4" rx="1.5"/><path d="M12 6.5v5M5.5 17.5v-4h13v4"/></symbol>
-      <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><path d="M12 12 19 6"/></symbol>
-      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
-      <symbol id="i-contact" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2.3"/><path d="M5.5 16.5c.7-1.7 2-2.5 3.5-2.5s2.8.8 3.5 2.5M15 9h4M15 13h4"/></symbol>
-      <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12c5 3 13 3 18 0"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
-      <symbol id="i-stamp" viewBox="0 0 24 24"><path d="M6 9h12l1.5 6H4.5L6 9ZM8 9V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4M4.5 19h15"/></symbol>
-      <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14h2"/></symbol>
-      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="m7 15 4-5 3 3 5-7"/></symbol>
-      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3"/><path d="M3.5 4v5h5M12 7.5V12l3 2"/></symbol>
-      <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0V8ZM12 16v5"/></symbol>
-      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21h-4v-.1A1.7 1.7 0 0 0 8.9 19a1.7 1.7 0 0 0-1.9.3l-.1.1-2.8-2.8.1-.1A1.7 1.7 0 0 0 4.5 15a1.7 1.7 0 0 0-1.6-1H3v-4h.1A1.7 1.7 0 0 0 4.5 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1 2.8-2.8.1.1A1.7 1.7 0 0 0 9 4.5a1.7 1.7 0 0 0 1-1.6V3h4v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1 2.8 2.8-.1.1A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.6 1H21v4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
-      <symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 7 4.5 4L12 5l4.5 6L21 7l-1.5 11h-15L3 7Z"/></symbol>
-      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
-      <symbol id="i-door" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M14 12h.01"/></symbol>
-      <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-9.5 18-2.2-7.3L2 11.5 21 3Z"/><path d="m21 3-11.7 10.7"/></symbol>
-      <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21V3Z"/><path d="M9 8h6M9 12h6"/></symbol>
-      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
-      <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 5h16l2 10v4H2v-4L4 5Z"/><path d="M2 15h5l1.5 2h7L17 15h5"/></symbol>
-      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4M12 17h.01"/></symbol>
-      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
-      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6ZM10 19h4"/></symbol>
-      <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
-      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></symbol>
-      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
-      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
-      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
-      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5Z"/></symbol>
-      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11.3 7"/><path d="M14 10a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.3-1.3"/></symbol>
-    </defs>
-  </svg>
-
-  <div class="app" id="app">
-    <aside class="sidebar" id="sidebar" aria-label="القائمة الجانبية"></aside>
-    <div class="overlay" id="sidebarOverlay" aria-hidden="true"></div>
-    <div class="main">
-      <header class="topbar" id="topbar"></header>
-      <main class="view" id="view" tabindex="-1"></main>
-    </div>
+<header>
+  <div><h1>شركة الفريلانس</h1><p>لوحة القيادة — الواجهة الحالية (ديسمبر 2026)</p></div>
+  <span class="badge">نسخة عرض منشورة — التشغيل الحقيقي داخل Muse</span>
+</header>
+<nav>
+  <button class="on" onclick="show('dash',this)">لوحة القيادة</button>
+  <button onclick="show('work',this)">الشغل</button>
+  <button onclick="show('platforms',this)">مكتب المنصات</button>
+  <button onclick="show('hq',this)">المقر</button>
+  <button onclick="show('manager',this)">محادثة المدير</button>
+</nav>
+<main>
+<section id="dash" class="on">
+  <div class="grid">
+    <div class="card"><h3>الموظفون</h3><div class="big">37</div><p class="muted">في 5 أقسام + مكتب منصات مستقل</p></div>
+    <div class="card"><h3>خط الفرص</h3><p class="muted">مسؤول منصة ← باحث فرص ← مدقق ← قابلية AI ← مترجم لو إنجليزي ← تقرير منفذين ← كاتب عروض ← إعادة مراجعة ← جودة ومحرر ومدقق ماستر برومبت ← مراجع نهائي ← المدير ← اعتماد أحمد</p></div>
+    <div class="card"><h3>قواعد ثابتة</h3><p class="muted">لا إرسال بلا اعتماد أحمد على النص النهائي. التحقق من الإتاحة من صفحة المشروع قبل أي خطوة. مشروع أحمد اليدوي أولوية قصوى.</p></div>
+    <div class="card"><h3>نطاق الشغل</h3><div class="chips"><span class="chip">قانوني</span><span class="chip">بيانات وPower BI</span><span class="chip">ذكاء اصطناعي وRAG</span><span class="chip">فيديو ومونتاج</span><span class="chip">صور ولوجو وهوية</span><span class="chip">Portfolio</span><span class="chip">كتابة ومحتوى</span><span class="chip">تفريغ صوت</span><span class="chip">ترجمة</span><span class="chip">سوشيال ميديا</span><span class="chip">إدخال بيانات</span></div><p class="muted">أي حاجة ممكنة التنفيذ تبقى من ضمن الاختيارات.</p></div>
   </div>
+  <div class="note">الصق رابط مشروع في لوحة القيادة داخل Muse فيبدأ خطه فوراً بأولوية قصوى لحد ما العرض يوصل لاعتمادك.</div>
+</section>
 
-  <div class="overlay" id="drawerOverlay" aria-hidden="true"></div>
-  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="لوحة التفاصيل"></aside>
-  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+<section id="work">
+  <button class="refresh" onclick="refreshWork()">⟳ Refresh — ابدأ البحث من جديد</button>
+  <p class="muted" id="refreshMsg">تدوس Refresh فالشركة كلها تبدأ تدور من وقت ما كلفتها، والحاجات الكويسة تظهر هنا في «الشغل» عشان تشوفها وتقرر.</p>
+  <div class="workcard">
+    <h3>نموذج كارت فرصة — كده بيظهر كل شغل كويس</h3>
+    <div class="meta">
+      <span>اللينك: <a href="#" onclick="return false">رابط المشروع على المنصة (قابل للدوس)</a></span>
+      <span><b>تاريخ النشر:</b> يظهر من صفحة البوست</span>
+      <span><b>عدد اللي قدموا:</b> يظهر من صفحة البوست</span>
+      <span><b>الحالة:</b> مفتوح — اتحقق منها من الصفحة نفسها</span>
+    </div>
+    <p><b>مناسبة لأحمد ولا لأ:</b> التقييم الصريح مع السبب وفرصة الفوز بصدق.</p>
+    <p><b>رأي فريق الشغل:</b> اللي هيشتغلوا هيتعاملوا إزاي — تقرير قابلية التنفيذ: الحاجة تتعمل إزاي، الأدوات، الوقت، المخاطر.</p>
+    <h4>الـProposal كامل</h4>
+    <div class="prop">العرض النهائي المكتوب بالماستر برومبت يظهر هنا كاملاً جاهزاً للنسخ، مع السعر والمدة المقترحين وتقييم الجودة من 10.</div>
+    <h4>التقرير الشامل — كل قسم كتب إيه</h4>
+    <table>
+      <tr><th>القسم</th><th>كتب إيه في الموضوع</th></tr>
+      <tr><td>مكتب المنصات</td><td>لقى الفرصة واتأكد إنها لسه مفتوحة</td></tr>
+      <tr><td>اكتشاف الفرص</td><td>تدقيق وقابلية تنفيذ بالذكاء الاصطناعي</td></tr>
+      <tr><td>المنفذون</td><td>تقرير «الحاجة تتعمل إزاي» قبل الكتابة وبعدها مراجعة</td></tr>
+      <tr><td>العروض والتسويق</td><td>كتابة وتسعير وجودة ومحرر لغة ومدقق ماستر برومبت</td></tr>
+      <tr><td>المراجع النهائي ثم المدير</td><td>مراجعة أخيرة قبل ما يوصل لأحمد للاعتماد</td></tr>
+    </table>
+    <h4>ملاحظة</h4>
+    <textarea placeholder="اكتب ملاحظتك هنا — تروح للموظف المسؤول وتتسجل عنده عشان يعدل شغله بعد كده"></textarea>
+    <button class="send" onclick="alert('في التشغيل الحقيقي داخل Muse الملاحظة بتتسجل وتروح للموظف المسؤول فوراً.')">ابعت الملاحظة</button>
+  </div>
+</section>
 
-  <script src="src/config.js"></script>
-  <script src="src/data/demo-data.js"></script>
-  <script src="src/core/utils.js"></script>
-  <script src="src/core/store.js"></script>
-  <script src="src/core/router.js"></script>
-  <script src="src/services/api.js"></script>
-  <script src="vendor/three.min.js"></script>
-  <script src="src/components/hq3d.js"></script>
-  <script src="src/components/layout.js"></script>
-  <script src="src/components/charts.js"></script>
-  <script src="src/views/dashboard.js"></script>
-  <script src="src/views/hq.js"></script>
-  <script src="src/views/roadmap.js"></script>
-  <script src="src/components/drawers.js"></script>
-  <script src="src/app.js"></script>
+<section id="platforms">
+  <h3>مكتب المنصات — 8 مسؤولين بترتيب الأولوية</h3>
+  <div class="grid" id="owners"></div>
+  <div class="note">كل مسؤول يبحث في منصته هو بس، يتأكد إن المشروع لسه مفتوح من صفحته، ويبعته لباحث الفرص. محدش بيقدم أو يبعت بنفسه — الاعتماد لأحمد.</div>
+</section>
+
+<section id="hq">
+  <h3>المقر — 5 أوض لازقة جدار في جدار، تصميم مودرن كلاسيكي</h3>
+  <div class="rooms">
+    <div class="room"><h4>أوضة المنصات</h4><p class="muted">8 مسؤولي منصات</p></div>
+    <div class="room"><h4>أوضة المنفذين</h4><p class="muted">قانوني، AI، بيانات، برمجيات، ميديا، لوجو، سوشيال، تصميم</p></div>
+    <div class="room"><h4>أوضة الإدارة</h4><p class="muted"><span class="dot live"></span>Muse — المدير</p></div>
+    <div class="room"><h4>أوضة الكتابة والعروض</h4><p class="muted">كاتب عروض أول، مترجم، مراجع نهائي</p></div>
+    <div class="room"><h4>أوضة الاجتماعات</h4><p class="muted">اجتماعات مقفولة</p></div>
+  </div>
+  <p class="muted">النقطة الخضراء النابضة بس على اللي شغال فعلاً دلوقتي. مفيش غرفة استقبال ولا غرفة راحة.</p>
+</section>
+
+<section id="manager">
+  <div class="chatbox">
+    <h3>محادثة المدير</h3>
+    <p class="muted">اكتب بحرية بالعامية — حالة الشركة، مشروع برقمه، موظفين، منصات، أوامر بصيغ مختلفة. كل رسالة بتتسجل مهمة للمدير.</p>
+    <textarea placeholder="اكتب للمدير هنا..."></textarea>
+    <button class="send" onclick="alert('المحادثة المفتوحة الحقيقية مع Muse نفسه هنا في Muse أو على واتساب.')">ابعت</button>
+    <button class="send" style="background:var(--green)" onclick="alert('كلّم المدير الحقيقي: Muse هنا في Muse أو على واتساب — هو اللي يسجل تعليماتك ويوصلها للشركة.')">كلّم المدير الحقيقي</button>
+    <p class="muted">بصراحة: الشات جوه الواجهة بيفهم أوامر وأسئلة من البيانات، والمحادثة المفتوحة مع Muse نفسه.</p>
+  </div>
+</section>
+</main>
+<footer>شركة الفريلانس — نسخة عرض منشورة للواجهة الحالية. التشغيل الحقيقي بقاعدة البيانات والاعتمادات والبحث داخل Muse، ولا إرسال لأي عرض دون اعتماد أحمد.</footer>
+<script>
+function show(id,btn){document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on')}
+function refreshWork(){document.getElementById('refreshMsg').textContent='في التشغيل الحقيقي داخل Muse: Refresh بيصحي الشركة كلها وتبدأ تدور من جديد، والنتائج الكويسة تظهر هنا في «الشغل».'}
+var owners=['نفذلي','خمسات','مستقل','أريد','كفيل','بيكاليكا','Upwork','Freelancer'];
+document.getElementById('owners').innerHTML=owners.map(function(p,i){return '<div class="card"><h3>'+(i+1)+'. مسؤول منصة '+p+'</h3><p class="muted">يبحث في '+p+' بس، يتحقق من الإتاحة، ويبعت لباحث الفرص.</p></div>'}).join('');
+</script>
 </body>
 </html>
